@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stresoo AI – Patient Chatbot</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chat-container {
+      width: 360px;
+      height: 520px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #00cec9;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      background: #f9f9f9;
+    }
+
+    .message {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 15px;
+      max-width: 80%;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .bot {
+      background: #e0f7f6;
+      color: #111;
+      align-self: flex-start;
+    }
+
+    .user {
+      background: #00cec9;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .chat-footer {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ddd;
+      background: #fff;
+    }
+
+    .chat-footer input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    .chat-footer button {
+      margin-left: 10px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 50%;
+      background: #00cec9;
+      color: white;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .chat-footer button:hover {
+      background: #00b5ad;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    Stresoo AI – Patient Support
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <!-- Bot greeting -->
+    <div class="message bot">
+      Hello patient, how are you?
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" id="userInput" placeholder="Type your message..." />
+    <button onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+  const chatBody = document.getElementById("chatBody");
+  const userInput = document.getElementById("userInput");
+
+  function sendMessage() {
+    const text = userInput.value.trim();
+    if (text === "") return;
+
+    // User message
+    const userMsg = document.createElement("div");
+    userMsg.className = "message user";
+    userMsg.innerText = text;
+    chatBody.appendChild(userMsg);
+
+    userInput.value = "";
+    chatBody.scrollTop = chatBody.scrollHeight;
+
+    // Bot reply (simple logic)
+    setTimeout(() => {
+      const botMsg = document.createElement("div");
+      botMsg.className = "message bot";
+
+      botMsg.innerText = getBotReply(text);
+      chatBody.appendChild(botMsg);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }, 700);
+  }
+
+  function getBotReply(message) {
+    message = message.toLowerCase();
+
+    if (message.includes("fine") || message.includes("good")) {
+      return "I'm glad to hear that. Please tell me if you have any health concerns.";
+    }
+
+    if (message.includes("not well") || message.includes("bad")) {
+      return "I'm sorry to hear that. Please consult a doctor if symptoms persist.";
+    }
+
+    if (message.includes("heart")) {
+      return "Heart health is very important. Regular checkups and healthy habits help a lot.";
+    }
+
+    return "Thank you for sharing. I am here to assist you with basic health guidance.";
+  }
+
+  // Send message on Enter key
+  userInput.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+</script>
+
+</body>
+</html>

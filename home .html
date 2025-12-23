@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stresoo AI</title>
+
+    <script defer src="http://localhost:3000/socket.io/socket.io.js"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('https://media.istockphoto.com/id/1128931450/photo/heart-attack-concept.jpg?s=612x612&w=0&k=20&c=XHOhTXhpZMSV6XIhXLbH6uvNQjZQS93b1UetGfqQXtI=') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.7);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            animation: moveLeftRight 5s infinite linear;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-size: 1rem;
+        }
+
+        nav ul li a:hover {
+            color: #00cec9;
+        }
+
+        /* LOGIN BUTTON */
+        .login-btn {
+            margin-left: 20px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .login-btn i {
+            color: #111;
+            font-size: 1.2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+        }
+
+        #heart-quote {
+            margin-top: 20px;
+            font-style: italic;
+            font-size: 1.2rem;
+            transition: opacity 0.5s ease;
+        }
+
+        .features {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            padding: 50px;
+        }
+
+        .feature {
+            background: rgba(0,0,0,0.7);
+            margin: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1 1 30%;
+            text-align: center;
+        }
+
+        .feature i {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.7);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @keyframes moveLeftRight {
+            0% { transform: translateX(0); }
+            50% { transform: translateX(30px); }
+            100% { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ASK PATIENT NAME EVERY TIME -->
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let patientName = prompt("Please enter patient name:");
+
+        while (!patientName || patientName.trim() === "") {
+            patientName = prompt("Name cannot be empty. Please enter patient name:");
+        }
+
+        document.getElementById("welcomeText").innerText =
+            `Welcome ${patientName.trim()} `;
+    });
+</script>
+
+<header>
+    <h1>Stresoo AI</h1>
+
+    <nav>
+        <ul>
+            <li><a href="chatbot.html">AI Support</a></li>
+            <li><a href="#">Diagnostic</a></li>
+            <li><a href="#">Lab Report</a></li>
+            <li><a href="#">Dashboard</a></li>
+        </ul>
+
+        <!-- LOGIN BUTTON -->
+        <div class="login-btn" title="Login">
+            <i class="fas fa-user"></i>
+        </div>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2 id="welcomeText">Welcome Patient</h2>
+    <p>This system predicts the risk of heart failure using basic health parameters.</p>
+    <p id="heart-quote"></p>
+</section>
+
+<section class="features">
+    <div class="feature">
+        <i class="fas fa-heartbeat"></i>
+        <h3>Diagnostic Hub</h3>
+        <p>No need of labs and late reports.</p>
+    </div>
+    <div class="feature">
+        <i class="fas fa-chart-line"></i>
+        <h3>Heart is Wealth</h3>
+        <p>Regular updates of your health condition.</p>
+    </div>
+    <div class="feature">
+        <i class="fas fa-robot"></i>
+        <h3>AI Support</h3>
+        <p>24/7 AI support for patients in any situation.</p>
+    </div>
+</section>
+
+<footer>
+    <p>&copy; 2025 Stresoo AI. All Rights Reserved.</p>
+</footer>
+
+<!-- HEART QUOTES -->
+<script>
+    const quotes = [
+        "The human heart is not just a pump of blood, but a keeper of emotions.",
+        "Every heartbeat carries a story of strength and survival.",
+        "Behind every heartbeat is a life worth protecting.",
+        "The strongest muscle holds the softest feelings.",
+        "Your heart beats to remind you that you are alive."
+    ];
+
+    let index = 0;
+    const quoteElement = document.getElementById("heart-quote");
+
+    function showQuote() {
+        quoteElement.style.opacity = 0;
+        setTimeout(() => {
+            quoteElement.textContent = quotes[index];
+            quoteElement.style.opacity = 1;
+            index = (index + 1) % quotes.length;
+        }, 300);
+    }
+
+    setInterval(showQuote, 5000);
+    showQuote();
+</script>
+
+</body>
+</html>
